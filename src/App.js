@@ -11,10 +11,10 @@ import { useAlertData } from './hooks/useAlertData'
 export default function App() {
   const { data } = useAlertData()
   const exportedAt = data?.exported_at ?? '—'
-  const basename = import.meta.env.PROD ? '/stocks' : '/'
+
 
   return (
-    <BrowserRouter basename={basename}>
+    <BrowserRouter basename='/'>
       <div className="flex min-h-screen bg-bg">
         <Sidebar exportedAt={exportedAt} />
         <MobileNav />

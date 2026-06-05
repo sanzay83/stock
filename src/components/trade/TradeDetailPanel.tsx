@@ -90,18 +90,7 @@ export default function TradeDetailPanel({
   ticker, entryPrice, targetPrice, stopPrice, entryDate,
   closePrice, exitReason, bars,
 }: TradeDetailPanelProps) {
-  if (!bars || bars.length === 0) {
-    return (
-      <div className="border-t border-border bg-bg-card">
-        <div className="px-4 py-2 border-b border-border flex items-center justify-between">
-          <span className="text-xs font-mono font-bold text-text-bright">{ticker}</span>
-        </div>
-        <div className="py-8 text-center text-xs text-text-dim font-mono">NO DATA</div>
-      </div>
-    )
-  }
-
-    const { dataMin, dataMax, displayBars, entryIdx } = useMemo(() => {
+  const { dataMin, dataMax, displayBars, entryIdx } = useMemo(() => {
     const entryIdx = bars.findIndex(b => new Date(b.d) >= new Date(entryDate))
     const startIdx = Math.max(0, entryIdx - 25)
     const subset = bars.slice(startIdx)
@@ -119,6 +108,17 @@ export default function TradeDetailPanel({
       entryIdx,
     }
   }, [bars, entryDate])
+
+  if (!bars || bars.length === 0) {
+    return (
+      <div className="border-t border-border bg-bg-card">
+        <div className="px-4 py-2 border-b border-border flex items-center justify-between">
+          <span className="text-xs font-mono font-bold text-text-bright">{ticker}</span>
+        </div>
+        <div className="py-8 text-center text-xs text-text-dim font-mono">NO DATA</div>
+      </div>
+    )
+  }
 
   const exitColor = exitReason === 'TARGET_HIT' ? '#00ff88'
     : exitReason === 'STOPPED_OUT' ? '#ff3b3b'
