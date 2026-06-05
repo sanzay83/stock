@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Sidebar from './components/layout/Sidebar'
 import MobileNav from './components/layout/MobileNav'
 import Header from './components/layout/Header'
@@ -14,7 +14,7 @@ export default function App() {
 
 
   return (
-    <BrowserRouter basename='/'>
+    <Router basename='/stock'>
       <div className="flex min-h-screen bg-bg">
         <Sidebar exportedAt={exportedAt} />
         <MobileNav />
@@ -30,6 +30,6 @@ export default function App() {
           </main>
         </div>
       </div>
-    </BrowserRouter>
+    </Router>
   )
 }
